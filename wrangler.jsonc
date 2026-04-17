@@ -1,0 +1,46 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "quizo",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2025-04-17",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".open-next/assets"
+	},
+	"images": {
+		"binding": "IMAGES"
+	},
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "quizo"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DATABASE",
+			"database_name": "quizo-db",
+			"database_id": "<YOUR_D1_DATABASE_ID>"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "KV",
+			"id": "<YOUR_KV_NAMESPACE_ID>"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "quizo-cache"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
