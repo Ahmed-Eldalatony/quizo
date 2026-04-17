@@ -129,6 +129,19 @@ const difficultyColors: Record<string, { bg: string; text: string }> = {
 	Advanced: { bg: "bg-streak-fire/20", text: "text-streak-fire" },
 };
 
+const containerVariants = {
+	hidden: { opacity: 0 },
+	visible: {
+		opacity: 1,
+		transition: { staggerChildren: 0.06 },
+	},
+};
+
+const itemVariants = {
+	hidden: { opacity: 0, y: 20 },
+	visible: { opacity: 1, y: 0 },
+};
+
 export default function RoomDetailPage() {
 	const params = useParams();
 	const roomId = params.id as string;
@@ -157,7 +170,7 @@ export default function RoomDetailPage() {
 				>
 					<Link
 						href="/rooms"
-						className="inline-flex items-center gap-2 text-chalk-gray hover:text-neon-cyan transition-colors"
+						className="inline-flex items-center gap-2 text-chalk-gray hover:text-neon-cyan transition-colors font-display"
 					>
 						<ArrowLeft className="h-4 w-4" />
 						Back to Rooms
@@ -168,42 +181,45 @@ export default function RoomDetailPage() {
 				<motion.div
 					initial={{ opacity: 0, y: -20 }}
 					animate={{ opacity: 1, y: 0 }}
-					className="mb-8"
+					className="mb-8 relative"
 				>
-					<div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+					{/* Decorative glow */}
+					<div className="absolute -top-20 -right-20 w-64 h-64 bg-neon-cyan/5 rounded-full blur-3xl pointer-events-none" />
+
+					<div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 relative z-10">
 						<div className="flex-1">
 							<div className="flex items-center gap-3 mb-3">
-								<Badge variant="secondary" className={`${colors.bg} ${colors.text}`}>
+								<Badge variant="secondary" className={`${colors.bg} ${colors.text} font-display`}>
 									{room.category}
 								</Badge>
 								{room.isPrivate && (
-									<Badge variant="secondary" className="bg-chalk-dim/20 text-chalk-dim">
+									<Badge variant="secondary" className="bg-chalk-dim/20 text-chalk-dim font-display">
 										<Lock className="h-3 w-3 mr-1" />
 										Private
 									</Badge>
 								)}
 							</div>
-							<h1 className="text-3xl md:text-4xl font-bold text-chalk-white mb-2">
+							<h1 className="text-3xl md:text-5xl font-display font-bold text-chalk-white mb-2">
 								{room.name}
 							</h1>
-							<p className="text-chalk-gray max-w-2xl">{room.description}</p>
+							<p className="text-chalk-gray max-w-2xl leading-relaxed">{room.description}</p>
 						</div>
 						<div className="flex gap-3">
 							<Button
 								variant="outline"
-								className="border-chalk-dim text-chalk-gray hover:text-neon-cyan hover:border-neon-cyan"
+								className="border-chalk-dim text-chalk-gray hover:text-neon-cyan hover:border-neon-cyan font-display"
 							>
 								<Bell className="mr-2 h-4 w-4" />
 								Follow
 							</Button>
 							<Button
 								variant="outline"
-								className="border-chalk-dim text-chalk-gray hover:text-neon-cyan hover:border-neon-cyan"
+								className="border-chalk-dim text-chalk-gray hover:text-neon-cyan hover:border-neon-cyan font-display"
 							>
 								<Share2 className="mr-2 h-4 w-4" />
 								Share
 							</Button>
-							<Button className="bg-neon-cyan text-chalkboard-dark hover:bg-neon-cyan/90 font-semibold">
+							<Button className="neon-btn neon-btn-primary rounded-xl">
 								<Play className="mr-2 h-4 w-4" />
 								Quick Play
 							</Button>
@@ -212,22 +228,17 @@ export default function RoomDetailPage() {
 
 					{/* Stats Row */}
 					<div className="flex flex-wrap gap-6 mt-6">
-						<div className="flex items-center gap-2 text-chalk-gray">
-							<Users className="h-4 w-4" />
-							<span>{room.memberCount} members</span>
-						</div>
-						<div className="flex items-center gap-2 text-chalk-gray">
-							<BookOpen className="h-4 w-4" />
-							<span>{room.classes.length} classes</span>
-						</div>
-						<div className="flex items-center gap-2 text-chalk-gray">
-							<Zap className="h-4 w-4" />
-							<span>{room.activeGames} active games</span>
-						</div>
-						<div className="flex items-center gap-2 text-chalk-gray">
-							<Star className="h-4 w-4" />
-							<span>{room.rating} rating</span>
-						</div>
+						{[
+							{ icon: Users, label: "members", value: room.memberCount },
+							{ icon: BookOpen, label: "classes", value: room.classes.length },
+							{ icon: Zap, label: "active games", value: room.activeGames },
+							{ icon: Star, label: "rating", value: room.rating },
+						].map((stat) => (
+							<div key={stat.label} className="flex items-center gap-2 text-chalk-gray font-display">
+								<stat.icon className="h-4 w-4 text-neon-cyan" />
+								<span className="text-chalk-white font-bold">{stat.value}</span> {stat.label}
+							</div>
+						))}
 					</div>
 				</motion.div>
 
@@ -235,12 +246,22 @@ export default function RoomDetailPage() {
 				<div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 					{/* Classes */}
 					<div className="lg:col-span-2">
-						<h2 className="text-xl font-bold text-chalk-white mb-4 flex items-center gap-2">
-							<BookOpen className="h-5 w-5 text-neon-cyan" />
-							Classes
-						</h2>
-						<div className="space-y-4">
-							{room.classes.map((cls, index) => {
+						<div className="flex items-center gap-3 mb-6">
+							<div className="p-2 rounded-lg bg-neon-cyan/10 border border-neon-cyan/30">
+								<BookOpen className="h-5 w-5 text-neon-cyan" />
+							</div>
+							<h2 className="text-xl font-display font-bold text-chalk-white">
+								Classes
+							</h2>
+							<div className="flex-1 h-px bg-gradient-to-r from-neon-cyan/30 to-transparent ml-4" />
+						</div>
+						<motion.div
+							variants={containerVariants}
+							initial="hidden"
+							animate="visible"
+							className="space-y-4"
+						>
+							{room.classes.map((cls) => {
 								const progress = Math.round(
 									(cls.completedCount / cls.quizCount) * 100
 								);
@@ -248,35 +269,30 @@ export default function RoomDetailPage() {
 									difficultyColors[cls.difficulty] ?? difficultyColors["Beginner"];
 
 								return (
-									<motion.div
-										key={cls.id}
-										initial={{ opacity: 0, y: 20 }}
-										animate={{ opacity: 1, y: 0 }}
-										transition={{ delay: 0.05 * index }}
-									>
-										<Card className="bg-chalkboard-light border-chalk-dim hover:border-neon-cyan/30 transition-all cursor-pointer group">
+									<motion.div key={cls.id} variants={itemVariants}>
+										<Card className="glass border-chalk-dim/20 hover:border-neon-cyan/30 transition-all duration-300 cursor-pointer group chalk-card-hover">
 											<CardContent className="p-5">
 												<div className="flex items-start justify-between mb-3">
 													<div className="flex-1">
 														<div className="flex items-center gap-2 mb-1">
-															<h3 className="font-bold text-chalk-white group-hover:text-neon-cyan transition-colors">
+															<h3 className="font-display font-bold text-chalk-white group-hover:text-neon-cyan transition-colors">
 																{cls.name}
 															</h3>
 															<Badge
 																variant="secondary"
-																className={`${diffColor.bg} ${diffColor.text} text-xs`}
+																className={`${diffColor.bg} ${diffColor.text} text-xs font-display`}
 															>
 																{cls.difficulty}
 															</Badge>
 														</div>
-														<p className="text-sm text-chalk-gray">
+														<p className="text-sm text-chalk-gray font-display">
 															{cls.description}
 														</p>
 													</div>
 													<Button
 														variant="ghost"
 														size="sm"
-														className="text-neon-cyan hover:bg-neon-cyan/10"
+														className="text-neon-cyan hover:bg-neon-cyan/10 font-display"
 													>
 														<Play className="h-4 w-4" />
 													</Button>
@@ -288,7 +304,7 @@ export default function RoomDetailPage() {
 														value={progress}
 														className="h-1.5 flex-1 bg-chalkboard-dark"
 													/>
-													<span className="text-xs text-chalk-dim">
+													<span className="text-xs text-chalk-dim font-display">
 														{cls.completedCount}/{cls.quizCount}
 													</span>
 												</div>
@@ -301,7 +317,7 @@ export default function RoomDetailPage() {
 														return (
 															<div
 																key={mode}
-																className={`flex items-center gap-1 px-2 py-1 rounded-md bg-chalkboard text-xs ${modeColor}`}
+																className={`flex items-center gap-1 px-2 py-1 rounded-md bg-chalkboard text-xs font-display ${modeColor}`}
 															>
 																<ModeIcon className="h-3 w-3" />
 																<span className="capitalize">{mode}</span>
@@ -314,7 +330,7 @@ export default function RoomDetailPage() {
 									</motion.div>
 								);
 							})}
-						</div>
+						</motion.div>
 					</div>
 
 					{/* Sidebar */}
@@ -325,10 +341,12 @@ export default function RoomDetailPage() {
 							animate={{ opacity: 1, x: 0 }}
 							transition={{ delay: 0.3 }}
 						>
-							<Card className="bg-chalkboard-light border-chalk-dim">
+							<Card className="glass border-chalk-dim/20">
 								<CardHeader>
-									<CardTitle className="text-chalk-white flex items-center gap-2">
-										<Trophy className="h-5 w-5 text-xp-gold" />
+									<CardTitle className="text-chalk-white flex items-center gap-2 font-display">
+										<div className="p-1.5 rounded-md bg-xp-gold/10">
+											<Trophy className="h-5 w-5 text-xp-gold" />
+										</div>
 										Leaderboard
 									</CardTitle>
 								</CardHeader>
@@ -337,12 +355,12 @@ export default function RoomDetailPage() {
 										{room.leaderboard.map((user, index) => (
 											<div
 												key={user.id}
-												className="flex items-center gap-3 p-2 rounded-lg bg-chalkboard"
+												className="flex items-center gap-3 p-2 rounded-xl bg-chalkboard/80 border border-chalk-dim/20 hover:border-neon-purple/30 transition-colors"
 											>
 												<div
-													className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+													className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-display font-bold ${
 														index === 0
-															? "bg-xp-gold text-chalkboard-dark"
+															? "bg-xp-gold text-chalkboard-dark glow-yellow"
 															: index === 1
 																? "bg-chalk-gray text-chalkboard-dark"
 																: index === 2
@@ -353,17 +371,17 @@ export default function RoomDetailPage() {
 													{index + 1}
 												</div>
 												<div className="flex-1 min-w-0">
-													<div className="text-sm font-medium text-chalk-white truncate">
+													<div className="text-sm font-display font-medium text-chalk-white truncate">
 														{user.name}
 													</div>
-													<div className="text-xs text-chalk-dim">
+													<div className="text-xs text-chalk-dim font-display">
 														Lvl {user.level} • {user.xp.toLocaleString()} XP
 													</div>
 												</div>
 												{user.streak > 0 && (
 													<Badge
 														variant="secondary"
-														className="bg-streak-fire/20 text-streak-fire text-xs"
+														className="bg-streak-fire/15 text-streak-fire text-xs font-display"
 													>
 														<Flame className="h-3 w-3 mr-0.5" />
 														{user.streak}
@@ -382,30 +400,30 @@ export default function RoomDetailPage() {
 							animate={{ opacity: 1, x: 0 }}
 							transition={{ delay: 0.4 }}
 						>
-							<Card className="bg-chalkboard-light border-chalk-dim">
+							<Card className="glass border-chalk-dim/20">
 								<CardHeader>
-									<CardTitle className="text-chalk-white flex items-center gap-2">
-										<Swords className="h-5 w-5 text-neon-pink" />
+									<CardTitle className="text-chalk-white flex items-center gap-2 font-display">
+										<div className="p-1.5 rounded-md bg-neon-pink/10">
+											<Swords className="h-5 w-5 text-neon-pink" />
+										</div>
 										Quick Actions
 									</CardTitle>
 								</CardHeader>
 								<CardContent className="space-y-2">
-									<Button className="w-full justify-start bg-neon-cyan/10 text-neon-cyan hover:bg-neon-cyan/20 border border-neon-cyan/30">
-										<Zap className="mr-2 h-4 w-4" />
-										Blitz Game
-									</Button>
-									<Button className="w-full justify-start bg-neon-green/10 text-neon-green hover:bg-neon-green/20 border border-neon-green/30">
-										<Shield className="mr-2 h-4 w-4" />
-										Survival Mode
-									</Button>
-									<Button className="w-full justify-start bg-neon-purple/10 text-neon-purple hover:bg-neon-purple/20 border border-neon-purple/30">
-										<Users className="mr-2 h-4 w-4" />
-										Team Battle
-									</Button>
-									<Button className="w-full justify-start bg-neon-pink/10 text-neon-pink hover:bg-neon-pink/20 border border-neon-pink/30">
-										<Sparkles className="mr-2 h-4 w-4" />
-										Blind Mode
-									</Button>
+									{[
+										{ icon: Zap, label: "Blitz Game", color: "neon-yellow", bg: "bg-neon-yellow/10", border: "border-neon-yellow/30", textColor: "text-neon-yellow" },
+										{ icon: Shield, label: "Survival Mode", color: "neon-green", bg: "bg-neon-green/10", border: "border-neon-green/30", textColor: "text-neon-green" },
+										{ icon: Users, label: "Team Battle", color: "neon-cyan", bg: "bg-neon-cyan/10", border: "border-neon-cyan/30", textColor: "text-neon-cyan" },
+										{ icon: Sparkles, label: "Blind Mode", color: "neon-pink", bg: "bg-neon-pink/10", border: "border-neon-pink/30", textColor: "text-neon-pink" },
+									].map((action) => (
+										<Button
+											key={action.label}
+											className={`w-full justify-start ${action.bg} ${action.textColor} hover:${action.bg.replace('/10', '/20')} border ${action.border} font-display transition-all duration-200 hover:scale-[1.02]`}
+										>
+											<action.icon className="mr-2 h-4 w-4" />
+											{action.label}
+										</Button>
+									))}
 								</CardContent>
 							</Card>
 						</motion.div>

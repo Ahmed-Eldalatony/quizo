@@ -13,7 +13,6 @@ import {
 	Search,
 	Plus,
 	Zap,
-	Filter,
 	BookOpen,
 	GraduationCap,
 	FlaskConical,
@@ -136,6 +135,19 @@ const categories = [
 	"Language",
 ];
 
+const containerVariants = {
+	hidden: { opacity: 0 },
+	visible: {
+		opacity: 1,
+		transition: { staggerChildren: 0.06 },
+	},
+};
+
+const itemVariants = {
+	hidden: { opacity: 0, y: 20 },
+	visible: { opacity: 1, y: 0 },
+};
+
 export default function RoomsPage() {
 	const [searchQuery, setSearchQuery] = useState("");
 	const [selectedCategory, setSelectedCategory] = useState("All");
@@ -170,11 +182,11 @@ export default function RoomsPage() {
 					animate={{ opacity: 1, y: 0 }}
 					className="mb-8"
 				>
-					<h1 className="text-3xl md:text-4xl font-bold mb-2">
-						<span className="text-glow-cyan">Quiz</span>{" "}
+					<h1 className="text-4xl md:text-5xl font-display font-bold mb-2">
+						<span className="gradient-text">Quiz</span>{" "}
 						<span className="text-glow-pink">Rooms</span>
 					</h1>
-					<p className="text-chalk-gray">
+					<p className="text-chalk-gray text-lg">
 						Join a room to compete, learn, and climb the leaderboard
 					</p>
 				</motion.div>
@@ -195,7 +207,7 @@ export default function RoomsPage() {
 								placeholder="Search rooms..."
 								value={searchQuery}
 								onChange={(e) => setSearchQuery(e.target.value)}
-								className="w-full pl-10 pr-4 py-2.5 bg-chalkboard-light border border-chalk-dim rounded-lg text-chalk-white placeholder:text-chalk-dim focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan/30 transition-all"
+								className="w-full pl-10 pr-4 py-2.5 glass rounded-xl text-chalk-white placeholder:text-chalk-dim focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan/30 transition-all font-display"
 							/>
 						</div>
 
@@ -203,44 +215,44 @@ export default function RoomsPage() {
 						<Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
 							<DialogTrigger
 								render={
-									<Button className="bg-neon-cyan text-chalkboard-dark hover:bg-neon-cyan/90 font-semibold">
+									<Button className="neon-btn neon-btn-primary rounded-xl">
 										<Plus className="mr-2 h-4 w-4" />
 										Create Room
 									</Button>
 								}
 							/>
-							<DialogContent className="bg-chalkboard-light border-chalk-dim">
+							<DialogContent className="glass-heavy border-chalk-dim/30">
 								<DialogHeader>
-									<DialogTitle className="text-chalk-white">
+									<DialogTitle className="text-chalk-white font-display">
 										Create a New Room
 									</DialogTitle>
 								</DialogHeader>
 								<form className="space-y-4 mt-4">
 									<div>
-										<label className="text-sm font-medium text-chalk-gray mb-1 block">
+										<label className="text-sm font-medium font-display text-chalk-gray mb-1 block">
 											Room Name
 										</label>
 										<input
 											type="text"
 											placeholder="e.g., Biology 201"
-											className="w-full px-3 py-2 bg-chalkboard border border-chalk-dim rounded-md text-chalk-white placeholder:text-chalk-dim focus:outline-none focus:border-neon-cyan"
+											className="w-full px-3 py-2 bg-chalkboard border border-chalk-dim rounded-lg text-chalk-white placeholder:text-chalk-dim focus:outline-none focus:border-neon-cyan font-display"
 										/>
 									</div>
 									<div>
-										<label className="text-sm font-medium text-chalk-gray mb-1 block">
+										<label className="text-sm font-medium font-display text-chalk-gray mb-1 block">
 											Description
 										</label>
 										<textarea
 											placeholder="What's this room about?"
 											rows={3}
-											className="w-full px-3 py-2 bg-chalkboard border border-chalk-dim rounded-md text-chalk-white placeholder:text-chalk-dim focus:outline-none focus:border-neon-cyan resize-none"
+											className="w-full px-3 py-2 bg-chalkboard border border-chalk-dim rounded-lg text-chalk-white placeholder:text-chalk-dim focus:outline-none focus:border-neon-cyan resize-none font-display"
 										/>
 									</div>
 									<div>
-										<label className="text-sm font-medium text-chalk-gray mb-1 block">
+										<label className="text-sm font-medium font-display text-chalk-gray mb-1 block">
 											Category
 										</label>
-										<select className="w-full px-3 py-2 bg-chalkboard border border-chalk-dim rounded-md text-chalk-white focus:outline-none focus:border-neon-cyan">
+										<select className="w-full px-3 py-2 bg-chalkboard border border-chalk-dim rounded-lg text-chalk-white focus:outline-none focus:border-neon-cyan font-display">
 											{categories.filter((c) => c !== "All").map((cat) => (
 												<option key={cat} value={cat}>{cat}</option>
 											))}
@@ -252,7 +264,7 @@ export default function RoomsPage() {
 											id="private-room"
 											className="rounded border-chalk-dim"
 										/>
-										<label htmlFor="private-room" className="text-sm text-chalk-gray">
+										<label htmlFor="private-room" className="text-sm text-chalk-gray font-display">
 											Private room (invite only)
 										</label>
 									</div>
@@ -260,11 +272,11 @@ export default function RoomsPage() {
 										<Button
 											variant="ghost"
 											onClick={() => setShowCreateDialog(false)}
-											className="text-chalk-gray"
+											className="text-chalk-gray font-display"
 										>
 											Cancel
 										</Button>
-										<Button className="bg-neon-cyan text-chalkboard-dark hover:bg-neon-cyan/90 font-semibold">
+										<Button className="neon-btn neon-btn-primary rounded-xl">
 											Create Room
 										</Button>
 									</div>
@@ -279,10 +291,10 @@ export default function RoomsPage() {
 							<button
 								key={category}
 								onClick={() => setSelectedCategory(category)}
-								className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+								className={`px-3 py-1.5 rounded-full text-sm font-medium font-display transition-all duration-200 ${
 									selectedCategory === category
-										? "bg-neon-cyan text-chalkboard-dark"
-										: "bg-chalkboard-light text-chalk-gray border border-chalk-dim hover:border-neon-cyan/50 hover:text-neon-cyan"
+										? "bg-neon-cyan text-chalkboard-dark shadow-[0_0_12px_rgba(0,245,212,0.3)]"
+										: "glass text-chalk-gray border border-chalk-dim/30 hover:border-neon-cyan/50 hover:text-neon-cyan"
 								}`}
 							>
 								{category}
@@ -298,77 +310,51 @@ export default function RoomsPage() {
 					transition={{ delay: 0.2 }}
 					className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8"
 				>
-					<Card className="bg-chalkboard-light border-chalk-dim">
-						<CardContent className="p-4 flex items-center gap-3">
-							<div className="p-2 rounded-lg bg-neon-cyan/10">
-								<Users className="h-5 w-5 text-neon-cyan" />
-							</div>
-							<div>
-								<div className="text-xl font-bold text-chalk-white">903</div>
-								<div className="text-xs text-chalk-gray">Total Members</div>
-							</div>
-						</CardContent>
-					</Card>
-					<Card className="bg-chalkboard-light border-chalk-dim">
-						<CardContent className="p-4 flex items-center gap-3">
-							<div className="p-2 rounded-lg bg-neon-green/10">
-								<Zap className="h-5 w-5 text-neon-green" />
-							</div>
-							<div>
-								<div className="text-xl font-bold text-chalk-white">18</div>
-								<div className="text-xs text-chalk-gray">Active Games</div>
-							</div>
-						</CardContent>
-					</Card>
-					<Card className="bg-chalkboard-light border-chalk-dim">
-						<CardContent className="p-4 flex items-center gap-3">
-							<div className="p-2 rounded-lg bg-neon-purple/10">
-								<BookOpen className="h-5 w-5 text-neon-purple" />
-							</div>
-							<div>
-								<div className="text-xl font-bold text-chalk-white">65</div>
-								<div className="text-xs text-chalk-gray">Classes</div>
-							</div>
-						</CardContent>
-					</Card>
-					<Card className="bg-chalkboard-light border-chalk-dim">
-						<CardContent className="p-4 flex items-center gap-3">
-							<div className="p-2 rounded-lg bg-neon-yellow/10">
-								<TrendingUp className="h-5 w-5 text-neon-yellow" />
-							</div>
-							<div>
-								<div className="text-xl font-bold text-chalk-white">6</div>
-								<div className="text-xs text-chalk-gray">Rooms</div>
-							</div>
-						</CardContent>
-					</Card>
+					{[
+						{ icon: Users, label: "Total Members", value: "903", color: "neon-cyan" },
+						{ icon: Zap, label: "Active Games", value: "18", color: "neon-green" },
+						{ icon: BookOpen, label: "Classes", value: "65", color: "neon-purple" },
+						{ icon: TrendingUp, label: "Rooms", value: "6", color: "neon-yellow" },
+					].map((stat) => (
+						<Card key={stat.label} className="glass border-chalk-dim/20 hover:border-chalk-dim/40 transition-all duration-300 group">
+							<CardContent className="p-4 flex items-center gap-3">
+								<div className={`p-2 rounded-lg bg-${stat.color}/10 group-hover:scale-110 transition-transform`}>
+									<stat.icon className={`h-5 w-5 text-${stat.color}`} />
+								</div>
+								<div>
+									<div className="text-xl font-display font-bold text-chalk-white">{stat.value}</div>
+									<div className="text-xs text-chalk-gray font-display">{stat.label}</div>
+								</div>
+							</CardContent>
+						</Card>
+					))}
 				</motion.div>
 
 				{/* Room Grid */}
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-					{filteredRooms.map((room, index) => {
+				<motion.div
+					variants={containerVariants}
+					initial="hidden"
+					animate="visible"
+					className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+				>
+					{filteredRooms.map((room) => {
 						const colors = roomColorClasses[room.color] ?? roomColorClasses["neon-cyan"];
 						const CategoryIcon = categoryIcons[room.category] ?? BookOpen;
 
 						return (
-							<motion.div
-								key={room.id}
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ delay: 0.05 * index }}
-							>
+							<motion.div key={room.id} variants={itemVariants}>
 								<Link href={`/rooms/${room.id}`}>
-									<Card className="bg-chalkboard-light border-chalk-dim hover:border-neon-cyan/50 transition-all cursor-pointer group h-full">
+									<Card className="glass border-chalk-dim/20 hover:border-neon-cyan/40 transition-all duration-300 cursor-pointer group chalk-card-hover h-full">
 										<CardContent className="p-6">
 											{/* Header */}
 											<div className="flex items-start justify-between mb-3">
 												<div className="flex items-center gap-2">
-													<div className={`p-2 rounded-lg ${colors.bg}`}>
+													<div className={`p-2 rounded-lg ${colors.bg} group-hover:scale-110 transition-transform`}>
 														<CategoryIcon className={`h-4 w-4 ${colors.text}`} />
 													</div>
 													<Badge
 														variant="secondary"
-														className={`${colors.bg} ${colors.text}`}
+														className={`${colors.bg} ${colors.text} font-display`}
 													>
 														{room.category}
 													</Badge>
@@ -379,7 +365,7 @@ export default function RoomsPage() {
 											</div>
 
 											{/* Name & Description */}
-											<h3 className="text-lg font-bold text-chalk-white mb-1 group-hover:text-neon-cyan transition-colors">
+											<h3 className="text-lg font-display font-bold text-chalk-white mb-1 group-hover:text-neon-cyan transition-colors">
 												{room.name}
 											</h3>
 											<p className="text-sm text-chalk-gray mb-4 line-clamp-2">
@@ -387,7 +373,7 @@ export default function RoomsPage() {
 											</p>
 
 											{/* Stats Row */}
-											<div className="flex items-center gap-4 text-xs text-chalk-dim mb-4">
+											<div className="flex items-center gap-4 text-xs text-chalk-dim mb-4 font-display">
 												<div className="flex items-center gap-1">
 													<Users className="h-3.5 w-3.5" />
 													{room.memberCount}
@@ -405,17 +391,17 @@ export default function RoomsPage() {
 											{/* Footer */}
 											<div className="flex items-center justify-between">
 												{room.activeGames > 0 ? (
-													<Badge className="bg-neon-green/20 text-neon-green border-neon-green/30">
+													<Badge className="bg-neon-green/15 text-neon-green border-neon-green/30 font-display">
 														<Zap className="h-3 w-3 mr-1" />
 														{room.activeGames} Active
 													</Badge>
 												) : (
-													<div className="flex items-center gap-1 text-xs text-chalk-dim">
+													<div className="flex items-center gap-1 text-xs text-chalk-dim font-display">
 														<Clock className="h-3 w-3" />
 														No active games
 													</div>
 												)}
-												<ArrowRight className="h-4 w-4 text-chalk-dim group-hover:text-neon-cyan transition-colors" />
+												<ArrowRight className="h-4 w-4 text-chalk-dim group-hover:text-neon-cyan group-hover:translate-x-1 transition-all" />
 											</div>
 										</CardContent>
 									</Card>
@@ -423,7 +409,7 @@ export default function RoomsPage() {
 							</motion.div>
 						);
 					})}
-				</div>
+				</motion.div>
 
 				{/* Empty State */}
 				{filteredRooms.length === 0 && (
@@ -433,10 +419,10 @@ export default function RoomsPage() {
 						className="text-center py-16"
 					>
 						<Hash className="h-12 w-12 text-chalk-dim mx-auto mb-4" />
-						<h3 className="text-xl font-bold text-chalk-white mb-2">
+						<h3 className="text-xl font-display font-bold text-chalk-white mb-2">
 							No rooms found
 						</h3>
-						<p className="text-chalk-gray mb-6">
+						<p className="text-chalk-gray mb-6 font-display">
 							Try adjusting your search or filters
 						</p>
 						<Button
@@ -445,7 +431,7 @@ export default function RoomsPage() {
 								setSelectedCategory("All");
 							}}
 							variant="outline"
-							className="border-neon-cyan text-neon-cyan hover:bg-neon-cyan hover:text-chalkboard-dark"
+							className="neon-btn neon-btn-secondary rounded-xl"
 						>
 							Clear Filters
 						</Button>

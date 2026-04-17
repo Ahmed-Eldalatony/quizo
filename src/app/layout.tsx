@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Providers } from "@/components/providers";
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
+	subsets: ["latin"],
+	variable: "--font-display",
+});
+
+const dmSans = DM_Sans({
 	subsets: ["latin"],
 	variable: "--font-sans",
 });
@@ -37,14 +42,15 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" className={cn("dark font-sans", inter.variable)}>
+		<html lang="en" className={cn("dark font-sans", spaceGrotesk.variable, dmSans.variable)}>
 			<head>
 				<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 			</head>
 			<body
 				className={cn(
 					"antialiased bg-chalkboard text-chalk-white min-h-screen",
-					inter.variable,
+					spaceGrotesk.variable,
+					dmSans.variable,
 					jetbrainsMono.variable
 				)}
 			>

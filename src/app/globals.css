@@ -53,10 +53,12 @@
 	--space-xl: 2rem;
 	--space-2xl: 3rem;
 
-	/* Typography */
-	--font-display: "Chalkboard", "Comic Sans MS", cursive;
-	--font-body: "Inter", system-ui, sans-serif;
-	--font-mono: "JetBrains Mono", monospace;
+	/* Typography - mapped to next/font variables */
+	--font-display: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+	--font-body: var(--font-sans), "DM Sans", system-ui, sans-serif;
+	--font-mono: var(--font-mono), "JetBrains Mono", monospace;
+
+	/* shadcn theme - light mode (unused, dark is primary) */
 	--background: oklch(1 0 0);
 	--foreground: oklch(0.145 0 0);
 	--card: oklch(1 0 0);
@@ -126,7 +128,7 @@
 	--radius-md: var(--radius-md);
 	--radius-lg: var(--radius-lg);
 	--radius-xl: var(--radius-xl);
-	--font-heading: var(--font-sans);
+	--font-heading: var(--font-display);
 	--font-sans: var(--font-sans);
 	--color-sidebar-ring: var(--sidebar-ring);
 	--color-sidebar-border: var(--sidebar-border);
@@ -184,15 +186,28 @@ body {
 	position: relative;
 }
 
-/* Chalkboard Texture Overlay */
+/* Chalkboard Texture Overlay - more visible */
 body::before {
 	content: "";
 	position: fixed;
 	inset: 0;
 	background-image: var(--chalkboard-texture);
-	opacity: 0.03;
+	opacity: 0.06;
 	pointer-events: none;
 	z-index: 9999;
+}
+
+/* Atmospheric gradient blobs */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	background:
+		radial-gradient(ellipse 600px 400px at 20% 10%, rgba(0, 245, 212, 0.04) 0%, transparent 70%),
+		radial-gradient(ellipse 500px 500px at 80% 80%, rgba(157, 78, 221, 0.04) 0%, transparent 70%),
+		radial-gradient(ellipse 400px 300px at 60% 40%, rgba(255, 107, 157, 0.03) 0%, transparent 70%);
+	pointer-events: none;
+	z-index: -1;
 }
 
 /* ============================================
@@ -225,19 +240,23 @@ body::before {
 
 /* Text Glow */
 .text-glow-pink {
-	text-shadow: 0 0 10px var(--neon-pink-glow), 0 0 20px var(--neon-pink-glow);
+	text-shadow: 0 0 10px var(--neon-pink-glow), 0 0 20px var(--neon-pink-glow), 0 0 40px var(--neon-pink-glow);
 }
 
 .text-glow-cyan {
-	text-shadow: 0 0 10px var(--neon-cyan-glow), 0 0 20px var(--neon-cyan-glow);
+	text-shadow: 0 0 10px var(--neon-cyan-glow), 0 0 20px var(--neon-cyan-glow), 0 0 40px var(--neon-cyan-glow);
 }
 
 .text-glow-purple {
-	text-shadow: 0 0 10px var(--neon-purple-glow), 0 0 20px var(--neon-purple-glow);
+	text-shadow: 0 0 10px var(--neon-purple-glow), 0 0 20px var(--neon-purple-glow), 0 0 40px var(--neon-purple-glow);
 }
 
 .text-glow-yellow {
-	text-shadow: 0 0 10px var(--neon-yellow-glow), 0 0 20px var(--neon-yellow-glow);
+	text-shadow: 0 0 10px var(--neon-yellow-glow), 0 0 20px var(--neon-yellow-glow), 0 0 40px var(--neon-yellow-glow);
+}
+
+.text-glow-green {
+	text-shadow: 0 0 10px var(--neon-green-glow), 0 0 20px var(--neon-green-glow), 0 0 40px var(--neon-green-glow);
 }
 
 /* ============================================
@@ -259,20 +278,20 @@ body::before {
 	background: linear-gradient(
 		135deg,
 		transparent 0%,
-		rgba(255, 255, 255, 0.02) 50%,
+		rgba(255, 255, 255, 0.03) 50%,
 		transparent 100%
 	);
 	pointer-events: none;
 }
 
 .chalk-card-hover {
-	transition: all 0.3s ease;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .chalk-card-hover:hover {
 	border-color: var(--neon-cyan);
-	box-shadow: 0 0 20px var(--neon-cyan-glow);
-	transform: translateY(-2px);
+	box-shadow: 0 0 20px var(--neon-cyan-glow), 0 4px 20px rgba(0, 0, 0, 0.3);
+	transform: translateY(-3px);
 }
 
 /* ============================================
@@ -284,7 +303,8 @@ body::before {
 	padding: 0.75rem 1.5rem;
 	border-radius: var(--radius-md);
 	font-weight: 600;
-	transition: all 0.2s ease;
+	font-family: var(--font-display);
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 	border: 2px solid transparent;
 	cursor: pointer;
 	display: inline-flex;
@@ -299,7 +319,7 @@ body::before {
 }
 
 .neon-btn-primary:hover {
-	box-shadow: 0 0 20px var(--neon-cyan-glow);
+	box-shadow: 0 0 20px var(--neon-cyan-glow), 0 0 40px var(--neon-cyan-glow);
 	transform: scale(1.02);
 }
 
@@ -383,6 +403,33 @@ body::before {
 	}
 }
 
+@keyframes neon-flicker {
+	0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+		text-shadow:
+			0 0 7px var(--neon-cyan-glow),
+			0 0 10px var(--neon-cyan-glow),
+			0 0 21px var(--neon-cyan-glow),
+			0 0 42px var(--neon-cyan),
+			0 0 82px var(--neon-cyan);
+	}
+	20%, 24%, 55% {
+		text-shadow: none;
+	}
+}
+
+@keyframes gradient-shift {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+@keyframes bounce-in {
+	0% { transform: scale(0.3); opacity: 0; }
+	50% { transform: scale(1.05); }
+	70% { transform: scale(0.9); }
+	100% { transform: scale(1); opacity: 1; }
+}
+
 .animate-pulse-glow {
 	animation: pulse-glow 2s ease-in-out infinite;
 }
@@ -395,12 +442,32 @@ body::before {
 	background: linear-gradient(
 		90deg,
 		transparent 0%,
-		rgba(255, 255, 255, 0.1) 50%,
+		rgba(255, 255, 255, 0.08) 50%,
 		transparent 100%
 	);
 	background-size: 200% 100%;
 	animation: shimmer 2s infinite;
 }
+
+.animate-neon-flicker {
+	animation: neon-flicker 3s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+	background-size: 200% 200%;
+	animation: gradient-shift 4s ease infinite;
+}
+
+.animate-bounce-in {
+	animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Staggered animation delays */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
 
 /* ============================================
    SCROLLBAR STYLES
@@ -431,7 +498,15 @@ body::before {
 .glass {
 	background: rgba(37, 43, 61, 0.8);
 	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
 	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-heavy {
+	background: rgba(37, 43, 61, 0.9);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .chalk-border {
@@ -470,6 +545,7 @@ body::before {
 	border-radius: var(--radius-sm);
 	font-weight: 600;
 	font-size: 0.875rem;
+	font-family: var(--font-display);
 }
 
 /* Level Badge */
@@ -484,51 +560,93 @@ body::before {
 	border-radius: 50%;
 	font-weight: 700;
 	font-size: 0.875rem;
+	font-family: var(--font-display);
 	box-shadow: 0 0 15px var(--neon-purple-glow);
 }
 
+/* Decorative chalk underline */
+.chalk-underline {
+	position: relative;
+	display: inline-block;
+}
+
+.chalk-underline::after {
+	content: "";
+	position: absolute;
+	bottom: -4px;
+	left: 0;
+	width: 100%;
+	height: 3px;
+	background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+	border-radius: 2px;
+	opacity: 0.7;
+}
+
+/* Gradient text */
+.gradient-text {
+	background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.gradient-text-warm {
+	background: linear-gradient(135deg, var(--neon-yellow), var(--neon-orange), var(--streak-fire));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+/* ============================================
+   DARK THEME - Neon Chalkboard overrides
+   ============================================ */
+
 .dark {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.205 0 0);
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.205 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-	--secondary: oklch(0.269 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.269 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
-	--chart-1: oklch(0.87 0 0);
-	--chart-2: oklch(0.556 0 0);
-	--chart-3: oklch(0.439 0 0);
-	--chart-4: oklch(0.371 0 0);
-	--chart-5: oklch(0.269 0 0);
-	--sidebar: oklch(0.205 0 0);
-	--sidebar-foreground: oklch(0.985 0 0);
-	--sidebar-primary: oklch(0.488 0.243 264.376);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.269 0 0);
-	--sidebar-accent-foreground: oklch(0.985 0 0);
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: oklch(0.556 0 0);
+	--background: #1a1f2e;
+	--foreground: #f0f4f8;
+	--card: #252b3d;
+	--card-foreground: #f0f4f8;
+	--popover: #252b3d;
+	--popover-foreground: #f0f4f8;
+	--primary: #00f5d4;
+	--primary-foreground: #0f1219;
+	--secondary: #2d3548;
+	--secondary-foreground: #f0f4f8;
+	--muted: #2d3548;
+	--muted-foreground: #8b9dc3;
+	--accent: #9d4edd;
+	--accent-foreground: #f0f4f8;
+	--destructive: #ff4757;
+	--border: rgba(90, 106, 138, 0.3);
+	--input: rgba(90, 106, 138, 0.3);
+	--ring: #00f5d4;
+	--chart-1: #00f5d4;
+	--chart-2: #9d4edd;
+	--chart-3: #ff6b9d;
+	--chart-4: #ffd60a;
+	--chart-5: #7bf1a8;
+	--sidebar: #1a1f2e;
+	--sidebar-foreground: #f0f4f8;
+	--sidebar-primary: #00f5d4;
+	--sidebar-primary-foreground: #0f1219;
+	--sidebar-accent: #2d3548;
+	--sidebar-accent-foreground: #f0f4f8;
+	--sidebar-border: rgba(90, 106, 138, 0.3);
+	--sidebar-ring: #00f5d4;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+	* {
+		@apply border-border outline-ring/50;
 	}
-  body {
-    @apply bg-background text-foreground;
+	body {
+		@apply bg-background text-foreground;
 	}
-  html {
-    @apply font-sans;
+	html {
+		@apply font-sans;
+	}
+	/* Headings use display font */
+	h1, h2, h3, h4, h5, h6 {
+		font-family: var(--font-display);
 	}
 }
